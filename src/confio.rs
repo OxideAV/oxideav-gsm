@@ -131,17 +131,16 @@ pub fn cod_words_to_unpacked(words: &[u16; COD_WORDS_PER_FRAME]) -> UnpackedFram
         let mask = (1u16 << COD_FIELD_WIDTHS[i]) - 1;
         f.lar_c[i + 1] = (word & mask) as i16;
     }
-    for sf in 0..SUBFRAMES {
+    for (sf, slot) in f.sub.iter_mut().enumerate() {
         let base = 8 + sf * 17;
         let m = |idx: usize| -> u16 { words[idx] & ((1u16 << COD_FIELD_WIDTHS[idx]) - 1) };
-        let sub = SubFrame {
+        *slot = SubFrame {
             n_c: m(base) as u8,
             b_c: m(base + 1) as u8,
             m_c: m(base + 2) as u8,
             xmax_c: m(base + 3) as u8,
             x_mc: core::array::from_fn(|p| m(base + 4 + p) as u8),
         };
-        f.sub[sf] = sub;
     }
     f
 }

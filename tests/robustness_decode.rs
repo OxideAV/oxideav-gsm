@@ -165,15 +165,13 @@ fn every_nc_value_in_every_subframe_is_safe() {
 fn every_xmaxc_value_is_safe() {
     for xmax in 0u8..=63 {
         let mut f = UnpackedFrame::default();
-        for sf in 0..4 {
-            f.sub[sf] = SubFrame {
-                n_c: 80,
-                b_c: 2,
-                m_c: (xmax & 3),
-                xmax_c: xmax,
-                x_mc: [7; 13],
-            };
-        }
+        f.sub.fill(SubFrame {
+            n_c: 80,
+            b_c: 2,
+            m_c: (xmax & 3),
+            xmax_c: xmax,
+            x_mc: [7; 13],
+        });
         let mut dec = DecoderState::new();
         assert_output_shaped(&dec.decode_frame(&f));
     }
@@ -187,15 +185,13 @@ fn every_grid_and_gain_combo_is_safe() {
     for mc in 0u8..=3 {
         for bc in 0u8..=3 {
             let mut f = UnpackedFrame::default();
-            for sf in 0..4 {
-                f.sub[sf] = SubFrame {
-                    n_c: 100,
-                    b_c: bc,
-                    m_c: mc,
-                    xmax_c: 55,
-                    x_mc: [7; 13],
-                };
-            }
+            f.sub.fill(SubFrame {
+                n_c: 100,
+                b_c: bc,
+                m_c: mc,
+                xmax_c: 55,
+                x_mc: [7; 13],
+            });
             let mut dec = DecoderState::new();
             for _ in 0..3 {
                 assert_output_shaped(&dec.decode_frame(&f));
@@ -226,10 +222,10 @@ fn extreme_lar_codewords_are_safe() {
                 }
             };
         }
-        for sf in 0..4 {
-            f.sub[sf].n_c = 60;
-            f.sub[sf].xmax_c = 30;
-            f.sub[sf].x_mc = [4; 13];
+        for sub in &mut f.sub {
+            sub.n_c = 60;
+            sub.xmax_c = 30;
+            sub.x_mc = [4; 13];
         }
         let mut dec = DecoderState::new();
         for _ in 0..3 {

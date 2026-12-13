@@ -691,12 +691,8 @@ mod tests {
         assert_eq!(sid_flag(&decoder_homing_frame()), SidFlag::Sid0);
         // 16 deviations: not a SID frame.
         let mut many = sid;
-        for p in 0..13 {
-            many.sub[0].x_mc[p] = 0b100;
-        }
-        for p in 0..3 {
-            many.sub[1].x_mc[p] = 0b100;
-        }
+        many.sub[0].x_mc.fill(0b100);
+        many.sub[1].x_mc[..3].fill(0b100);
         assert_eq!(sid_field_deviation(&many), 16);
         assert_eq!(sid_flag(&many), SidFlag::Sid0);
     }

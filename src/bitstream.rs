@@ -538,17 +538,15 @@ mod tests {
     #[test]
     fn all_zero_frame_unpacks_to_default() {
         let f = UnpackedFrame::from_bit_stream_msb_first(&[0u8; 33]).unwrap();
-        for i in 1..=8 {
-            assert_eq!(f.lar_c[i], 0, "LARc[{i}]");
+        for (i, &lar) in f.lar_c.iter().enumerate().skip(1) {
+            assert_eq!(lar, 0, "LARc[{i}]");
         }
-        for s in 0..SUBFRAMES {
-            assert_eq!(f.sub[s].n_c, 0);
-            assert_eq!(f.sub[s].b_c, 0);
-            assert_eq!(f.sub[s].m_c, 0);
-            assert_eq!(f.sub[s].xmax_c, 0);
-            for j in 0..PULSES {
-                assert_eq!(f.sub[s].x_mc[j], 0);
-            }
+        for sub in &f.sub {
+            assert_eq!(sub.n_c, 0);
+            assert_eq!(sub.b_c, 0);
+            assert_eq!(sub.m_c, 0);
+            assert_eq!(sub.xmax_c, 0);
+            assert_eq!(sub.x_mc, [0; PULSES]);
         }
     }
 
