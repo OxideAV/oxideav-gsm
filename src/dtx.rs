@@ -378,7 +378,7 @@ pub fn classify_rx_frame(
 
 /// GSM 06.31 §6.1.2 RX DTX handler: the receive-side bridge from raw
 /// traffic frames + radio-subsystem flags to the crate's GSM 06.12
-/// [`DtxReceiver`].
+/// [`DtxReceiver`](crate::comfort_noise::DtxReceiver).
 ///
 /// Per §6.1.2:
 ///

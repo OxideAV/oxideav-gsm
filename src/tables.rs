@@ -17,10 +17,10 @@ pub const A: [i16; 9] = [0, 20480, 20480, 20480, 20480, 13964, 15360, 8534, 9036
 /// (3.6) / (3.7). Same indexing as [`A`].
 pub const B: [i16; 9] = [0, 0, 0, 2048, -2560, 94, -1792, -341, -1144];
 
-/// §5.4 Table 5.1 col MIC — minimum permissible value of LARc[i].
+/// §5.4 Table 5.1 col MIC — minimum permissible value of `LARc[i]`.
 pub const MIC: [i16; 9] = [0, -32, -32, -16, -16, -8, -8, -4, -4];
 
-/// §5.4 Table 5.1 col MAC — maximum permissible value of LARc[i].
+/// §5.4 Table 5.1 col MAC — maximum permissible value of `LARc[i]`.
 pub const MAC: [i16; 9] = [0, 31, 31, 15, 15, 7, 7, 3, 3];
 
 /// §5.4 Table 5.2 — `INVA[i] = integer((32768*8) / real_A[i])` used

@@ -163,7 +163,7 @@ impl SidParameters {
 /// §6.1 random RPE pulses and grid positions.
 ///
 /// EN 300 963 §6.1 specifies only that the RPE pulses and grid
-/// positions are *"locally generated random integer sequence[s]"* —
+/// positions are *"locally generated random integer `sequence[s]`"* —
 /// the generator itself is explicitly an implementation choice, not a
 /// normative algorithm (no seed, table, or recurrence is given in the
 /// spec). A deterministic LCG is used here so comfort-noise output is
@@ -549,7 +549,7 @@ pub enum RxFrame {
     /// period.
     Speech(Box<UnpackedFrame>),
     /// A *valid SID frame* carrying fresh §5.2 comfort-noise parameters.
-    /// Per §6 this *"start[s] or update[s]"* comfort-noise generation:
+    /// Per §6 this *"`start[s]` or `update[s]`"* comfort-noise generation:
     /// the first one opens a comfort-noise period, each subsequent one
     /// updates the parameters (§6.1 smoothly interpolated).
     Sid(SidParameters),
@@ -607,7 +607,7 @@ pub enum DtxState {
 ///
 /// * a **speech** frame is decoded normally (§5.3) and ends any
 ///   comfort-noise period;
-/// * a **valid SID** frame *"start[s] or update[s]"* comfort-noise
+/// * a **valid SID** frame *"`start[s]` or `update[s]`"* comfort-noise
 ///   generation (§6 opening) — the first opens the period, each later
 ///   one updates the §6.1 parameters (smoothly interpolated, §6.1
 ///   closing);
@@ -844,11 +844,11 @@ pub const NOISE_EVAL_FRAMES: usize = 4;
 /// described in GSM 06.10"* (§5.2). Averaging the *coded* `LARc` /
 /// `xmaxc` instead would be a different (and incorrect) quantity.
 ///
-/// * `lar[1..=8]` is the §5.2.6 [`analysis::reflection_to_lar`] /
-///   [`analysis::analyse_frame`] output (entry 0 is the 1-based
+/// * `lar[1..=8]` is the §5.2.6 [`analysis::reflection_to_lar`](crate::encoder::analysis::reflection_to_lar) /
+///   [`analysis::analyse_frame`](crate::encoder::analysis::analyse_frame) output (entry 0 is the 1-based
 ///   sentinel).
 /// * `xmax[1..=4]` is the §5.2.15 block maximum of each of the four
-///   sub-segments — the [`analysis::ApcmQuantised::xmax`] field.
+///   sub-segments — the [`analysis::ApcmQuantised::xmax`](crate::encoder::analysis::ApcmQuantised::xmax) field.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct NoiseFrameParameters {
     /// `LAR[1..=8]` — the frame's eight *unquantised* log-area ratios
@@ -867,9 +867,9 @@ impl NoiseFrameParameters {
     /// block maxima `xmax[0..=3]`.
     ///
     /// During normal encoding these are exactly the
-    /// [`analysis::analyse_frame`] output (the per-frame LARs) and the
-    /// [`analysis::ApcmQuantised::xmax`] field of each sub-segment's
-    /// [`analysis::apcm_quantise_rpe`] result.
+    /// [`analysis::analyse_frame`](crate::encoder::analysis::analyse_frame) output (the per-frame LARs) and the
+    /// [`analysis::ApcmQuantised::xmax`](crate::encoder::analysis::ApcmQuantised::xmax) field of each sub-segment's
+    /// [`analysis::apcm_quantise_rpe`](crate::encoder::analysis::apcm_quantise_rpe) result.
     pub fn new(lar: [i16; 9], xmax: [i16; SUBFRAMES]) -> Self {
         let mut lar = lar;
         lar[0] = 0;
@@ -899,9 +899,9 @@ impl NoiseFrameParameters {
 ///   maxima (four sub-segments × four frames).
 ///
 /// §5.2 then *encodes those means "as described in GSM 06.10"*: the
-/// mean LARs through the §5.2.7 [`analysis::quantise_lar`] quantiser
+/// mean LARs through the §5.2.7 [`analysis::quantise_lar`](crate::encoder::analysis::quantise_lar) quantiser
 /// and the single mean block amplitude through the §5.2.15
-/// [`analysis::code_xmax`] coder, the latter *"repeated four times
+/// [`analysis::code_xmax`](crate::encoder::analysis::code_xmax) coder, the latter *"repeated four times
 /// inside the frame"* — so the [`SidParameters`] this evaluator emits
 /// already carries `LARcr` / `Xmaxcr` codewords ready for the §6.1
 /// receive side, with the same `Xmaxcr` value in all four slots.
@@ -1019,9 +1019,9 @@ impl NoiseEvaluator {
     ///    independently across the `n` frames, and take a single mean
     ///    over all `4·n` *unquantised* sub-segment block maxima.
     /// 2. **§5.2 encoding.** Encode the eight mean LARs through the
-    ///    §5.2.7 [`analysis::quantise_lar`] quantiser, and the single
+    ///    §5.2.7 [`analysis::quantise_lar`](crate::encoder::analysis::quantise_lar) quantiser, and the single
     ///    mean block amplitude through the §5.2.15
-    ///    [`analysis::code_xmax`] coder, writing that one `Xmaxcr`
+    ///    [`analysis::code_xmax`](crate::encoder::analysis::code_xmax) coder, writing that one `Xmaxcr`
     ///    codeword into all four slots per §5.2 *"repeated four times
     ///    inside the frame"*.
     ///

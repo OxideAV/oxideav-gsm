@@ -18,7 +18,7 @@
 //! `docs/audio/gsm/halfrate-traces/hr-fixed-point-schedules.md`
 //! (Part A), written in the Recommendation's own vocabulary, over the
 //! staged ROM tables: 16-bit words / 32-bit accumulators with the
-//! saturating operators of [`super::fx`]. It reproduces every output
+//! saturating operators of `super::fx`. It reproduces every output
 //! word of the GSM 06.07 `SEQ01`–`SEQ04.OUT` references
 //! (`tests/conformance_hr_decode.rs`).
 //!
